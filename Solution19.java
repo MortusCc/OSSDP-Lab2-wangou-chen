@@ -22,11 +22,11 @@ class Solution {
     public void gameOfLife(int[][] board) {
         int[] neighbors = {0, 1, -1};
 
-        int rows = board.length();
-        int cols = board(0).length;
+        int rows = board.length;//2023112638:去掉括号
+        int cols = board[0].length;//2023112638:使用方括号
 
         // 创建复制数组 copyBoard
-        int[][]() copyBoard = new int[rows][cols];
+        int[][] copyBoard = new int[rows][cols];//2023112638:去掉括号
 
         // 从原数组复制一份到 copyBoard 中
         for (int row = 0; row < rows; row++) {
@@ -50,7 +50,7 @@ class Solution {
                             int c = (col + neighbors[j]);
 
                             // 查看相邻的细胞是否是活细胞
-                            if {(r < rows && r >= 0) && (c < cols && c >= 0) && (copyBoard[r][c] == 1)} {
+                            if ((r < rows && r >= 0) && (c < cols && c >= 0) && (copyBoard[r][c] == 1)) {//2023112638:if使用圆括号
                                 liveNeighbors += 1;
                             }
                         }
@@ -58,7 +58,7 @@ class Solution {
                 }
 
                 // 规则 1 或规则 3
-                if ((copyBoard[row][col] === 1) && (liveNeighbors < 2 || liveNeighbors > 3)) {
+                if ((copyBoard[row][col] == 1) && (liveNeighbors < 2 || liveNeighbors > 3)) {//2023112638:去掉多余的等号
                     board[row][col] = 0;
                 }
                 // 规则 4
